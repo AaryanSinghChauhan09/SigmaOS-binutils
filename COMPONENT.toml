@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-binutils"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "SigmaOS SigmaOS-binutils component"
@@ -12,6 +12,6 @@ provides = ["component"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "7 tests green (parse/build/roundtrip/thin/long-names/truncation/replace/delete); GNU ar interop verified both directions"
+next_milestone = "symbol table (/SYM64/) generation for linker use, thin-archive creation, ranlib index"
