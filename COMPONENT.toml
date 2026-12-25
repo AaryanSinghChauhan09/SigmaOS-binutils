@@ -4,11 +4,11 @@ tier = 2
 stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-binutils component"
+description = "GNU binutils-inspired static archive (ar) tool — archive parse/create/list/extract/delete with long-name table and thin-archive support"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-binutils"]
 depends_on = []
 
 [maturity]
