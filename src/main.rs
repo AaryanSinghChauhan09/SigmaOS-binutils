@@ -23,7 +23,9 @@ OPERATIONS:
 
 OPTIONS:
     --output DIR   extraction directory (default: current directory)
+    --dry-run      validate operation without modifying files
     --json         machine-readable output for 't'
+    --version, -V  print version
 ";
 
 fn main() -> ExitCode {
@@ -44,9 +46,24 @@ fn opt_value(args: &[String], flag: &str) -> Option<String> {
         .cloned()
 }
 
+fn safe_member_rel(name: &str) -> Result<&Path, String> {
+    let p = Path::new(name);
+    if p.is_absolute()
+        || p.components()
+            .any(|c| matches!(c, std::path::Component::ParentDir))
+    {
+        return Err(format!("unsafe archive member path rejected: '{name}'"));
+    }
+    Ok(p)
+}
+
 fn run(args: &[String]) -> Result<(), String> {
     if args.is_empty() || args.iter().any(|a| a == "--help" || a == "-h") {
         print!("{USAGE}");
+        return Ok(());
+    }
+    if args.iter().any(|a| a == "--version" || a == "-V") {
+        println!("sigmaos-binutils {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
     if args.first().map(String::as_str) != Some("ar") {
@@ -71,6 +88,7 @@ fn run(args: &[String]) -> Result<(), String> {
         i += 1;
     }
     let json = args.iter().any(|a| a == "--json");
+    let dry_run = args.iter().any(|a| a == "--dry-run");
     let out_dir = opt_value(args, "--output")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
@@ -98,7 +116,6 @@ fn run(args: &[String]) -> Result<(), String> {
                 .map_err(|e| e.to_string())?;
         }
         "x" => {
-            fs::create_dir_all(&out_dir).map_err(|e| e.to_string())?;
             let (d, arc) = read_archive(path).map_err(|e| e.to_string())?;
             let targets: Vec<String> = if members.is_empty() {
                 arc.names()
@@ -106,8 +123,14 @@ fn run(args: &[String]) -> Result<(), String> {
                 members.clone()
             };
             for name in &targets {
+                let rel = safe_member_rel(name)?;
                 let bytes = extract_member(&d, &arc, name).map_err(|e| e.to_string())?;
-                let dest = out_dir.join(name);
+                let dest = out_dir.join(rel);
+                if dry_run {
+                    eprintln!("dry-run: x {name} ({} bytes)", bytes.len());
+                    continue;
+                }
+                fs::create_dir_all(&out_dir).map_err(|e| e.to_string())?;
                 if let Some(parent) = dest.parent() {
                     fs::create_dir_all(parent).map_err(|e| e.to_string())?;
                 }
