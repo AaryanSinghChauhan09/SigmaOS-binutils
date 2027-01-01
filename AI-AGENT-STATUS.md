@@ -7,20 +7,20 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-binutils
-- **Description:** SigmaOS SigmaOS-binutils component
-- **Implementation:** Rust — 4 source file(s), ~817 LOC
+- **Description:** GNU binutils-inspired static archive (ar) tool — archive parse/create/list/extract/delete with long-name table and thin-archive support
+- **Implementation:** Rust — 5 source file(s), ~922 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Beta
-- **Tests:** no `tests/` dir · **CI workflows:** 2
-- **Last commit:** chore: scaffold SigmaOS-binutils component (2026-12-25)
-- **Working tree:** 11 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 2
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-binutils.git
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
-- **Interconnect:** **MISSING** `tools-sigmaos.sh`
-- **Provides:** component
+- **Interconnect:** `tools-sigmaos.sh` present
+- **Provides:** sigmaos-binutils
 - **Depends on:** —
 
 ## What's next
