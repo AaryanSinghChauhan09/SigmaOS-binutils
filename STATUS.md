@@ -23,3 +23,16 @@
 ## 4. Honest limits & scope split
 
 ELF inspection is intentionally NOT reimplemented here — `SigmaOS-elf-utilities` (ELF header/section/program-header parser) and `SigmaOS-elf-symbol-management` (symbol table parser) are published and own that scope. This component owns the `ar` static-archive half of binutils. Symbol-table (`/` and `/SYM64/`) members are parsed/skipped but not yet generated.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** symbol table (/SYM64/) generation for linker use, thin-archive creation, ranlib index
+- **Test evidence:** 7 tests green (parse/build/roundtrip/thin/long-names/truncation/replace/delete); GNU ar interop verified both directions
+- Declared next milestone: symbol table (/SYM64/) generation for linker use, thin-archive creation, ranlib index
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
