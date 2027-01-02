@@ -1,6 +1,7 @@
 ## SigmaOS-binutils
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-binutils — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-binutils — Regression Matrix
 - [SIGMAOS-BINUTILS_Wiki](SIGMAOS-BINUTILS_Wiki.md) — SigmaOS-SigmaOS-binutils Component Wiki
 
